@@ -1,0 +1,11 @@
+{
+  "appId": "com.pharmamaster.study",
+  "appName": "PHARMA MASTER",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

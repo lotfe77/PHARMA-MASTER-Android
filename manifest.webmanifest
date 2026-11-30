@@ -1,0 +1,11 @@
+{
+  "name":"PHARMA MASTER - All Subjects",
+  "short_name":"Pharma Master",
+  "description":"منصة مذاكرة واختبارات لجميع المواد والتخصصات",
+  "start_url":"./index.html",
+  "display":"standalone",
+  "background_color":"#f4f7fb",
+  "theme_color":"#102b50",
+  "lang":"ar",
+  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
