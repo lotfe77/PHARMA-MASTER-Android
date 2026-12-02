@@ -1,0 +1,60 @@
+
+name: Build PHARMA MASTER Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install Capacitor
+        run: |
+          npm install
+          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
+
+      - name: Prepare web files
+        run: |
+          WEB_DIR=$(node -e "console.log(require('./capacitor.config.json').webDir || 'www')")
+          if [ "$WEB_DIR" != "." ]; then
+            mkdir -p "$WEB_DIR"
+            cp index.html "$WEB_DIR/index.html"
+            [ ! -f manifest.webmanifest ] || cp manifest.webmanifest "$WEB_DIR/"
+            [ ! -f sw.js ] || cp sw.js "$WEB_DIR/"
+            [ ! -f icon.svg ] || cp icon.svg "$WEB_DIR/"
+          fi
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Sync Android
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleDebug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PHARMA-MASTER-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
